@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 38% 97%;
+    --foreground: 218 43% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 218 43% 15%;
+    --primary: 212 90% 43%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 171 77% 34%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 214 32% 94%;
+    --muted-foreground: 215 18% 43%;
+    --accent: 210 55% 94%;
+    --accent-foreground: 212 90% 32%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 29% 88%;
+    --input: 214 29% 84%;
+    --ring: 212 90% 43%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    min-width: 320px;
+    background: #f4f7fb;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-width: 320px;
+  }
+
+  ::selection {
+    background: rgba(11, 99, 206, 0.18);
+    color: #0b2c56;
+  }
+}
+
+.sidebar-link {
+  @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200;
+  color: #b9c7d9;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  background: linear-gradient(135deg, #0b63ce 0%, #1478e6 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(11, 99, 206, 0.28);
+}
+
+.dashboard-surface {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(24, 148, 136, 0.07), transparent 25rem),
+    linear-gradient(180deg, #f7f9fc 0%, #f2f6fb 100%);
+}
+
+.dashboard-surface h1.text-2xl {
+  color: #10243e;
+  font-size: clamp(1.5rem, 1.6vw, 1.875rem);
+  letter-spacing: -0.025em;
+}
+
+.dashboard-surface .bg-white.rounded-xl.border.border-gray-200 {
+  border-color: #e1e8f1;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 35, 60, 0.03), 0 10px 30px rgba(15, 35, 60, 0.04);
+}
+
+.dashboard-surface div.overflow-hidden:has(> table) {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.dashboard-surface table {
+  min-width: 720px;
+}
+
+.dashboard-surface table thead {
+  background: #f7f9fc;
+}
+
+.dashboard-surface table thead th {
+  color: #65758b;
+  letter-spacing: 0.055em;
+}
+
+.dashboard-surface table tbody tr {
+  transition: background-color 160ms ease;
+}
+
+.dashboard-surface table tbody tr:hover {
+  background: #f7faff;
+}
+
+.dashboard-surface input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dashboard-surface select,
+.dashboard-surface textarea {
+  min-height: 2.75rem;
+  border-color: #cfdae7;
+  background-color: #ffffff;
+  color: #172b46;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.dashboard-surface input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.dashboard-surface select:focus,
+.dashboard-surface textarea:focus {
+  border-color: #0b63ce;
+  box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.12);
+  outline: none;
+}
+
+.dashboard-surface button,
+.dashboard-surface a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b8c5d6 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #b8c5d6;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
